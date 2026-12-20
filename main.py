@@ -1,14 +1,14 @@
 import sys
 import random
-from PyQt6 import uic
 from PyQt6.QtGui import QPainter, QColor
 from PyQt6.QtWidgets import QApplication, QMainWindow
+from UI import Ui_MainWindow
 
 
-class YellowCircles(QMainWindow):
+class RandomCircles(QMainWindow, Ui_MainWindow):
     def __init__(self):
         super().__init__()
-        uic.loadUi('UI.ui', self)
+        self.setupUi(self)
         self.do_paint = False
         self.pushButton.clicked.connect(self.paint)
 
@@ -25,7 +25,10 @@ class YellowCircles(QMainWindow):
             self.do_paint = False
 
     def draw_circle(self, qp):
-        qp.setBrush(QColor(255, 255, 0))
+        r = random.randint(0, 255)
+        g = random.randint(0, 255)
+        b = random.randint(0, 255)
+        qp.setBrush(QColor(r, g, b))
         d = random.randint(20, 150)
         x = random.randint(0, self.width() - d)
         y = random.randint(0, self.height() - d)
@@ -34,6 +37,6 @@ class YellowCircles(QMainWindow):
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)
-    ex = YellowCircles()
+    ex = RandomCircles()
     ex.show()
     sys.exit(app.exec())
